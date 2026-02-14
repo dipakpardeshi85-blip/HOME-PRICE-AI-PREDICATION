@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Advanced AI-powered house price prediction system with property comparison, mortgage calculator, and comprehensive analytics.">
+    <meta name="keywords"
+        content="house price prediction, real estate, machine learning, property valuation, mortgage calculator">
+    <title>House Price Predictor Pro | AI-Powered Real Estate Platform</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <!-- jsPDF for PDF export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <link rel="stylesheet" href="style_enhanced.css">
+</head>
+
+<body class="theme-dark">
+    <!-- Background Gradient -->
+    <div class="gradient-bg"></div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 5L5 15V35H15V25H25V35H35V15L20 5Z" fill="url(#logo-gradient)" stroke="white"
+                        stroke-width="2" />
+                    <defs>
+                        <linearGradient id="logo-gradient" x1="5" y1="5" x2="35" y2="35">
+                            <stop offset="0%" stop-color="#667eea" />
+                            <stop offset="100%" stop-color="#764ba2" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h1>House Price Predictor Pro</h1>
+            </div>
+            <p class="tagline">Advanced AI-Powered Real Estate Platform</p>
+
+            <!-- Theme Switcher -->
+            <button class="theme-toggle" id="theme-toggle" title="Toggle theme">
+                <span class="theme-icon">🌙</span>
+            </button>
+        </header>
+
+        <!-- Tab Navigation -->
+        <nav class="tab-nav">
+            <button class="tab-btn active" data-tab="predict">
+                <span class="tab-icon">🔮</span>
+                Predict
+            </button>
+            <button class="tab-btn" data-tab="trends">
+                <span class="tab-icon">📈</span>
+                Trends
+            </button>
+            <button class="tab-btn" data-tab="compare">
+                <span class="tab-icon">📊</span>
+                Compare
+            </button>
+            <button class="tab-btn" data-tab="history">
+                <span class="tab-icon">📜</span>
+                History
+            </button>
+            <button class="tab-btn" data-tab="roi">
+                <span class="tab-icon">💰</span>
+                ROI Analysis
+            </button>
+            <button class="tab-btn" data-tab="alerts">
+                <span class="tab-icon">🔔</span>
+                Alerts
+            </button>
+            <button class="tab-btn" data-tab="saved">
+                <span class="tab-icon">💾</span>
+                Saved
+            </button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- PREDICT TAB -->
+            <div class="tab-content active" id="tab-predict">
+                <div class="card form-card">
+                    <div class="card-header">
+                        <h2>Property Details</h2>
+                        <p>Enter comprehensive property information for accurate AI prediction</p>
+                    </div>
+
+                    <form id="prediction-form" class="prediction-form">
+                        <!-- Property Type -->
+                        <div class="form-section">
+                            <h3>Property Type</h3>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="property_type" value="0" checked>
+                                    <span class="radio-custom"></span>
+                                    <span class="radio-text">🏠 House</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="property_type" value="1">
+                                    <span class="radio-custom"></span>
+                                    <span class="radio-text">🏢 Apartment</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="property_type" value="2">
+                                    <span class="radio-custom"></span>
+                                    <span class="radio-text">🏘️ Condo</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="property_type" value="3">
+                                    <span class="radio-custom"></span>
+                                    <span class="radio-text">🏡 Townhouse</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Basic Features -->
+                        <div class="form-section">
+                            <h3>Basic Features</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="area">📐 Area (sq ft)</label>
+                                    <input type="number" id="area" name="area" min="500" max="10000" value="2000"
+                                        required>
+                                    <span class="input-hint">500 - 10,000 sq ft</span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="lot_size">📏 Lot Size (sq ft)</label>
+                                    <input type="number" id="lot_size" name="lot_size" min="500" max="20000"
+                                        value="2500" required>
+                                    <span class="input-hint">500 - 20,000 sq ft</span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="bedrooms">🛏️ Bedrooms</label>
+                                    <input type="number" id="bedrooms" name="bedrooms" min="1" max="10" value="3"
+                                        required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="bathrooms">🚿 Bathrooms</label>
+                                    <input type="number" id="bathrooms" name="bathrooms" min="1" max="10" value="2"
+                                        required>
+                                </div>
+
+
+
+                                <div class="form-group">
+                                    <label for="num_floors">🏢 Number of Floors</label>
+                                    <input type="number" id="num_floors" name="num_floors" min="1" max="5" value="2"
+                                        required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="floor_number">⬆️ Floor Number (Apartments)</label>
+                                    <input type="number" id="floor_number" name="floor_number" min="0" max="50"
+                                        value="0">
+                                    <span class="input-hint">0 for houses</span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="parking_spaces">🚗 Parking Spaces</label>
+                                    <input type="number" id="parking_spaces" name="parking_spaces" min="0" max="5"
+                                        value="2" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Location -->
+                        <div class="form-section">
+                            <h3>Location</h3>
+                            <div class="form-group">
+                                <label for="city">📍 City/Neighborhood</label>
+                                <select id="city" name="city" required>
+                                    <option value="0">Downtown</option>
+                                    <option value="1">Suburbs</option>
+                                    <option value="2">Waterfront</option>
+                                    <option value="3">Historic District</option>
+                                    <option value="4">Business District</option>
+                                    <option value="5">University Area</option>
+                                    <option value="6">Arts District</option>
+                                    <option value="7" selected>Tech Hub</option>
+                                    <option value="8">Green Valley</option>
+                                    <option value="9">Hillside</option>
+                                    <option value="10">Lakeside</option>
+                                    <option value="11">Riverside</option>
+                                    <option value="12">Mountain View</option>
+                                    <option value="13">Coastal</option>
+                                    <option value="14">Urban Core</option>
+                                    <option value="15">Residential Park</option>
+                                    <option value="16">Shopping District</option>
+                                    <option value="17">Industrial Zone</option>
+                                    <option value="18">Airport Area</option>
+                                    <option value="19">Rural</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Distance to Amenities -->
+                        <div class="form-section">
+                            <h3>Distance to Amenities</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="dist_school">🏫 Distance to School (km)</label>
+                                    <input type="range" id="dist_school" name="dist_school" min="0.1" max="10"
+                                        step="0.1" value="2">
+                                    <div class="range-value"><span id="dist-school-value">2.0</span> km</div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="dist_transit">🚇 Distance to Transit (km)</label>
+                                    <input type="range" id="dist_transit" name="dist_transit" min="0.1" max="5"
+                                        step="0.1" value="1">
+                                    <div class="range-value"><span id="dist-transit-value">1.0</span> km</div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="dist_shopping">🛒 Distance to Shopping (km)</label>
+                                    <input type="range" id="dist_shopping" name="dist_shopping" min="0.1" max="10"
+                                        step="0.1" value="1.5">
+                                    <div class="range-value"><span id="dist-shopping-value">1.5</span> km</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Amenities -->
+                        <div class="form-section">
+                            <h3>Amenities</h3>
+                            <div class="checkbox-grid">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="has_pool" name="has_pool">
+                                    <span class="checkbox-custom"></span>
+                                    <span class="checkbox-text">🏊 Swimming Pool</span>
+                                </label>
+
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="has_basement" name="has_basement" checked>
+                                    <span class="checkbox-custom"></span>
+                                    <span class="checkbox-text">🏠 Basement</span>
+                                </label>
+
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="has_garage" name="has_garage" checked>
+                                    <span class="checkbox-custom"></span>
+                                    <span class="checkbox-text">🚗 Garage</span>
+                                </label>
+
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="has_garden" name="has_garden" checked>
+                                    <span class="checkbox-custom"></span>
+                                    <span class="checkbox-text">🌳 Garden</span>
+                                </label>
+
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="renovated" name="renovated">
+                                    <span class="checkbox-custom"></span>
+                                    <span class="checkbox-text">🔨 Recently Renovated</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Property Name (Optional) -->
+                        <div class="form-group">
+                            <label for="property_name">🏷️ Property Name (Optional)</label>
+                            <input type="text" id="property_name" name="property_name"
+                                placeholder="e.g., My Dream House">
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">
+                                <span class="btn-text">Predict Price</span>
+                                <span class="btn-icon">🔮</span>
+                            </button>
+                            <button type="button" class="btn-secondary" id="save-property-btn">
+                                <span class="btn-text">Save Configuration</span>
+                                <span class="btn-icon">💾</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Results Card -->
+                <div class="card results-card" id="results-card" style="display: none;">
+                    <div class="card-header">
+                        <h2>Prediction Results</h2>
+                        <p>AI-powered price estimation based on 18 property features</p>
+                    </div>
+
+                    <div class="results-content">
+                        <div class="price-display">
+                            <div class="price-label">Estimated Price</div>
+                            <div class="price-value" id="predicted-price">$0</div>
+                            <div class="confidence-range">
+                                <span class="range-label">95% Confidence Range:</span>
+                                <span id="confidence-range">$0 - $0</span>
+                            </div>
+                        </div>
+
+                        <!-- Feature Importance Chart -->
+                        <div class="chart-container">
+                            <canvas id="importance-chart"></canvas>
+                        </div>
+
+                        <div class="property-summary" id="property-summary"></div>
+
+                        <div class="result-actions">
+                            <button class="btn-secondary" id="new-prediction-btn">New Prediction</button>
+                            <button class="btn-secondary" id="export-pdf-btn">Export PDF</button>
+                            <button class="btn-secondary" id="share-btn">Share</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COMPARE TAB -->
+            <div class="tab-content" id="tab-compare">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Property Comparison</h2>
+                        <p>Compare multiple saved properties side-by-side</p>
+                    </div>
+                    <div id="comparison-content">
+                        <p class="empty-state">Save properties to compare them here</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HISTORY TAB -->
+            <div class="tab-content" id="tab-history">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Prediction History</h2>
+                        <p>View and manage your past predictions</p>
+                        <button class="btn-secondary" id="export-csv-btn">Export to CSV</button>
+                    </div>
+                    <div id="history-content">
+                        <p class="empty-state">No predictions yet</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TRENDS TAB (NEW) -->
+            <div class="tab-content" id="tab-trends">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>📈 Price Trends & Predictions</h2>
+                        <p>Analyze historical price trends and future projections</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="trends-property-select">Select Saved Property</label>
+                        <select id="trends-property-select">
+                            <option value="">Choose a property...</option>
+                        </select>
+                        <button class="btn-primary" id="analyze-trends-btn" style="margin-top: 1rem;">Analyze
+                            Trends</button>
+                    </div>
+
+                    <div id="trends-results" style="display: none;">
+                        <div class="chart-container">
+                            <canvas id="trends-chart"></canvas>
+                        </div>
+
+                        <div class="trend-summary" style="margin-top: 2rem;">
+                            <h3>Trend Analysis</h3>
+                            <div class="mortgage-summary">
+                                <div class="mortgage-item">
+                                    <span class="mortgage-label">Current Trend</span>
+                                    <span class="mortgage-value" id="trend-direction">-</span>
+                                </div>
+                                <div class="mortgage-item">
+                                    <span class="mortgage-label">12-Month Projection</span>
+                                    <span class="mortgage-value" id="trend-projection">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ROI ANALYSIS TAB (NEW) -->
+            <div class="tab-content" id="tab-roi">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>💰 Investment ROI Analysis</h2>
+                        <p>Complete investment analysis with cash flow and projections</p>
+                    </div>
+
+                    <div class="calculator-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="roi-purchase-price">💵 Purchase Price</label>
+                                <input type="number" id="roi-purchase-price" min="10000" step="1000" value="500000">
+                            </div>
+                            <div class="form-group">
+                                <label for="roi-down-payment">💰 Down Payment (%)</label>
+                                <input type="number" id="roi-down-payment" min="0" max="100" step="1" value="20">
+                            </div>
+                            <div class="form-group">
+                                <label for="roi-interest-rate">📈 Interest Rate (%)</label>
+                                <input type="number" id="roi-interest-rate" min="0" max="20" step="0.1" value="6.5">
+                            </div>
+                            <div class="form-group">
+                                <label for="roi-loan-term">📅 Loan Term (years)</label>
+                                <select id="roi-loan-term">
+                                    <option value="15">15 years</option>
+                                    <option value="20">20 years</option>
+                                    <option value="30" selected>30 years</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="roi-monthly-rent">🏠 Monthly Rent Income</label>
+                                <input type="number" id="roi-monthly-rent" min="0" step="100" value="3000">
+                            </div>
+                            <div class="form-group">
+                                <label for="roi-appreciation">📊 Annual Appreciation (%)</label>
+                                <input type="number" id="roi-appreciation" min="0" max="20" step="0.1" value="3.0">
+                            </div>
+                        </div>
+
+                        <button class="btn-primary" id="calculate-roi-btn">Calculate ROI</button>
+
+                        <div id="roi-results" style="display: none; margin-top: 2rem;">
+                            <h3>Investment Analysis</h3>
+
+                            <div class="mortgage-summary">
+                                <div class="mortgage-item">
+                                    <span class="mortgage-label">Monthly Payment</span>
+                                    <span class="mortgage-value" id="roi-monthly-payment">$0</span>
+                                </div>
+                                <div class="mortgage-item">
+                                    <span class="mortgage-label">Monthly Cash Flow</span>
+                                    <span class="mortgage-value" id="roi-monthly-cashflow">$0</span>
+                                </div>
+                                <div class="mortgage-item">
+                                    <span class="mortgage-label">Cash-on-Cash Return</span>
+                                    <span class="mortgage-value" id="roi-coc-return">0%</span>
+                                </div>
+                                <div class="mortgage-item">
+                                    <span class="mortgage-label">Cap Rate</span>
+                                    <span class="mortgage-value" id="roi-cap-rate">0%</span>
+                                </div>
+                            </div>
+
+                            <h3 style="margin-top: 2rem;">Future Projections</h3>
+                            <div id="roi-projections"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ALERTS TAB (NEW) -->
+            <div class="tab-content" id="tab-alerts">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>🔔 Price Alerts</h2>
+                        <p>Get notified when property prices meet your criteria</p>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Create New Alert</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="alert-property-select">Property</label>
+                                <select id="alert-property-select">
+                                    <option value="">Choose a property...</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="alert-target-price">Target Price ($)</label>
+                                <input type="number" id="alert-target-price" min="0" step="1000" placeholder="500000">
+                            </div>
+                            <div class="form-group">
+                                <label for="alert-condition">Condition</label>
+                                <select id="alert-condition">
+                                    <option value="below">Price falls below</option>
+                                    <option value="above">Price rises above</option>
+                                    <option value="equals">Price equals</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button class="btn-primary" id="create-alert-btn">Create Alert</button>
+                    </div>
+
+                    <div style="margin-top: 2rem;">
+                        <h3>Active Alerts</h3>
+                        <div id="alerts-content">
+                            <p class="empty-state">No alerts yet</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MORTGAGE CALCULATOR TAB -->
+            <div class="tab-content" id="tab-calculator">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Mortgage Calculator</h2>
+                        <p>Calculate monthly payments and total costs</p>
+                    </div>
+
+                    <div class="calculator-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="loan-amount">💵 Loan Amount</label>
+                                <input type="number" id="loan-amount" min="10000" step="1000" value="500000">
+                            </div>
+                            <div class="form-group">
+                                <label for="down-payment">💰 Down Payment</label>
+                                <input type="number" id="down-payment" min="0" step="1000" value="100000">
+                            </div>
+                            <div class="form-group">
+                                <label for="interest-rate">📈 Interest Rate (%)</label>
+                                <input type="number" id="interest-rate" min="0" max="20" step="0.1" value="6.5">
+                            </div>
+                            <div class="form-group">
+                                <label for="loan-term">📅 Loan Term (years)</label>
+                                <select id="loan-term">
+                                    <option value="15">15 years</option>
+                                    <option value="20">20 years</option>
+                                    <option value="30" selected>30 years</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button class="btn-primary" id="calculate-mortgage-btn">Calculate</button>
+
+                        <div id="mortgage-results" style="display: none;">
+                            <div class="mortgage-summary">
+                                <div class="mortgage-item">
+                                    <span class="mortgage-label">Monthly Payment</span>
+                                    <span class="mortgage-value" id="monthly-payment">$0</span>
+                                </div>
+                                <div class="mortgage-item">
+                                    <span class="mortgage-label">Total Interest</span>
+                                    <span class="mortgage-value" id="total-interest">$0</span>
+                                </div>
+                                <div class="mortgage-item">
+                                    <span class="mortgage-label">Total Cost</span>
+                                    <span class="mortgage-value" id="total-cost">$0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SAVED PROPERTIES TAB -->
+            <div class="tab-content" id="tab-saved">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Saved Properties</h2>
+                        <p>Manage your saved property configurations</p>
+                    </div>
+                    <div id="saved-content">
+                        <p class="empty-state">No saved properties yet</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading Overlay -->
+            <div class="loading-overlay" id="loading-overlay" style="display: none;">
+                <div class="loading-spinner"></div>
+                <p>Processing...</p>
+            </div>
+
+            <!-- Toast Notifications -->
+            <div class="toast" id="toast"></div>
+
+        </main>
+
+        <!-- Footer -->
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section about">
+                    <h3>HousePredict AI</h3>
+                    <p>Empowering your real estate decisions with advanced machine learning price predictions and market
+                        analytics.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon">In</a>
+                        <a href="#" class="social-icon">Tw</a>
+                        <a href="#" class="social-icon">Fb</a>
+                        <a href="#" class="social-icon">Ig</a>
+                    </div>
+                </div>
+
+                <div class="footer-section links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#" onclick="switchTab('predict'); return false;">Predict Price</a></li>
+                        <li><a href="#" onclick="switchTab('trends'); return false;">Market Trends</a></li>
+                        <li><a href="#" onclick="switchTab('roi'); return false;">ROI Calculator</a></li>
+                        <li><a href="#" onclick="switchTab('alerts'); return false;">Price Alerts</a></li>
+                        <li><a href="#" onclick="switchTab('history'); return false;">History</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section contact">
+                    <h3>Contact Us</h3>
+                    <p>📍 123 Tech Park, Silicon Valley, CA</p>
+                    <p>📧 support@housepredict.ai</p>
+                    <p>📞 +1 (555) 123-4567</p>
+                    <p>⏰ Mon-Fri: 9am - 6pm</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 HousePredict AI. All rights reserved. • Powered by Random Forest (92% Accuracy)</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script_enhanced.js"></script>
+</body>
+
+</html>
